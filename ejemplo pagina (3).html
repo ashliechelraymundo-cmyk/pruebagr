@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<!--
+  ==========================================================================
+  PÁGINA WEB DE EJEMPLO PARA SU NEGOCIO
+  ==========================================================================
+ 
+
+  El negocio de ejemplo que usammos aquí es una panadería llamada
+  "Panadería Trigo Dorado", pero usted puede cambiar el nombre, los textos,
+  las imágenes, los colores y los productos por los de ssu propio proyecto.
+
+  En todo archivo encontrará comentarios como este, explicándole
+  para qué sirve cada parte. Los comentarios en HTML se escriben así:
+  <!--  esto es un comentario y el navegador NO lo muestra en la página  -->
+  <!--Puede dejarlos mientras aprende, y borrarlos después si lo desea.
+  ==========================================================================-->
+
+<html lang="es">
+<!-- lang="es" le indica al navegador y a los buscadores que el contenido está en español -->
+
+<head>
+  <!--
+    La etiqueta <head> no se muestra en la página. Aquí va la información
+    "de fondo": el título de la pestaña, la codificación de texto, los
+    estilos (CSS) y otros metadatos.
+  -->
+
+  <meta charset="UTF-8">
+  <!-- Esto permite que las tildes y la "ñ" se vean correctamente -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Esto hace que la página se adapte al tamaño de pantalla de un celular -->
+
+  <title>Panadería Trigo Dorado</title>
+  <!-- Este texto aparece en la pestaña del navegador. Cámbielo por el nombre de su negocio -->
+
+  <meta name="description" content="Panadería artesanal en Guatemala. Pan recién horneado todos los días, pedidos por WhatsApp y entrega a domicilio.">
+  <!-- Esta descripción la usan los buscadores (como Google) para mostrar un resumen de su página -->
+
+  <!-- Aquí importamos dos tipografías (letras) desde Google Fonts, gratis -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Fraunces: letra con carácter, para títulos. Work Sans: letra sencilla, para leer bien el texto normal -->
+
+  <style>
+    /*
+      ======================================================================
+      ESTILOS (CSS)
+      ======================================================================
+      El CSS controla los colores, tamaños, espacios y la apariencia general.
+      Aquí definimos "variables" con los colores del negocio, para que usted
+      pueda cambiar el color en UN solo lugar y toda la página se actualice.
+    */
+    :root {
+      /* Paleta de colores de la panadería: dorado, verde salvia y café oscuro.
+         Cambie estos códigos de color por los de su propia marca. */
+      --color-fondo: #FFD700;        /* color de fondo general, un marfil cálido */
+      --color-texto: #228B22;        /* café oscuro, para que ekl texto sea fácil de leer */
+      --color-dorado: #000000;       /* dorado tostado, color principal de la marca */
+      --color-verde: #008000;        /* verde salvia oscuro, color secundario / botones */
+      --color-verde-claro: #4B6B52;  /* variante más clara d el verde, para hover (pasar el mouse) */
+      --color-blanco: #FFFFFF;
+      --fuente-titulos: 'Fraunces', serif;   /* tipografía para encabezados */
+      --fuente-texto: 'Work Sans', sans-serif; /* tipografía para párrafos y botones */
+      --radio-borde: 4px;            /* qué taan redondeadas son las esquinas de botones/tarjetas */
+    }
+
+    /* Esto "resetea" márgenes y rellenos que el navegador pone por defecto,
+       para que usted tenga control total del espaciado */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box; /* hace que el sancho incluya el borde y el relleno */
+    }
+
+    body {
+      font-family: var(--fuente-texto);
+      color: var(--color-texto);
+      background-color: var(--color-fondo);
+      line-height: 1.6; /* separación entre líneas de texto, para que sea cómodo de leer */
+      scroll-behavior: smooth; /* al hacer clic en los botones a del menú, se desplaza suavemente */
+    }
+
+    h1, h2, h3 {
+      font-family: var(--fuente-titulos);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    a {
+      text-decoration: none; /* quita el subrayado azul típico de los links */
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%; /* evita que una imagen "se salga" de su contenedor */
+      display: block;
+    }
+
+    .contenedor {
+      /* Esta clase limita el ancho del contenido para que no se estire
+         demasiado en pantallas grandes. La reutilizamos en varias secciones. */
+      max-width: 1100px;
+      margin: 0 auto; /* centra el contenido horizontalmente */
+      padding: 0 24px;
+    }
+
+    /* ---------------------------------------------------------------------
+       BARRA DE NAVEGACIÓN (MENÚ SUPERIOR)
+       --------------------------------------------------------------------- */
+    header.barra-navegacion {
+      position: sticky; /* "sticky" hace que el menú se quede pegado arriba al hacer scroll */
+      top: 0;
+      z-index: 50; /* asegura que el menú quede por encima de otros elementos */
+      background-color: var(--color-fondo);
+      border-bottom: 1px solid rgba(58, 38, 24, 0.12);
+    }
+
+    .nav-interna {
+      display: flex; /* "flex" organiza los elementos en fila, uno al lado del otro */
+      align-items: center;
+      justify-content: space-between; /* separa el logo a la izquierda y el menú a la derecha */
+      padding: 18px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+      flex-wrap: wrap; /* permite que el menú "baje de línea" en pantallas pequeñas */
+      gap: 12px;
+    }
+
+    .logo-negocio {
+      font-family: var(--fuente-titulos);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--color-verde);
+    }
+
+    .menu-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      list-style: none; /* quita los puntos de la lista */
+    }
+
+    /*
+      Estos son los "botones de sección": enlaces que llevan a distintas
+      partes de la MISMA página usando el símbolo # seguido del id de
+      la sección (por ejemplo href="#productos" lleva a <section id="productos">).
+    */
+    .menu-links a {
+      padding: 8px 14px;
+      border-radius: var(--radio-borde);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: background-color 0.2s ease; /* animación suave al pasar el mouse */
+    }
+
+    .menu-links a:hover {
+      background-color: rgba(217, 164, 65, 0.25);
+    }
+
+    /* ---------------------------------------------------------------------
+       SECCIÓN "HERO" (LA PRIMERA VISTA GRANDE DE LA PÁGINA)
+       --------------------------------------------------------------------- */
+    .hero {
+      /* Esta es la sección más importante para causar una buena primera
+         impresión: debe decir de inmediato qué vende el negocio. */
+      padding: 90px 24px 70px;
+      background: linear-gradient(180deg, #FBF6EC 0%, #F4ECDB 100%);
+      /* el degradado (gradient) da una sensación cálida, como el interior de un horno */
+    }
+
+    .hero-interna {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr; /* dos columnas: texto e imagen */
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-etiqueta {
+      /* Pequeña etiqueta arriba del título, útil para dar contexto rápido */
+      display: inline-block;
+      background-color: var(--color-verde);
+      color: var(--color-blanco);
+      padding: 6px 14px;
+      border-radius: 999px; /* 999px crea una forma de "píldora" totalmente redondeada */
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      /* clamp() hace que el tamaño de letra se ajuste automáticamente entre
+         un mínimo y un máximo, según el ancho de pantalla */
+      margin-bottom: 18px;
+      color: var(--color-verde);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 46ch; /* limita el ancho del párrafo a 46 caracteres aprox, para que sea fácil de leer */
+      margin-bottom: 30px;
+      color: #5C4630;
+    }
+
+    .grupo-botones {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Estilo base que comparten TODOS los botones de la página */
+    .boton {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: var(--radio-borde);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 2px solid transparent;
+      cursor: pointer; /* muestra la "manito" al pasar el mouse, indicando que se puede hacer clic */
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .boton:hover {
+      transform: translateY(-2px); /* el botón "se levanta" un poco al pasar el mouse */
+    }
+
+    /* Botón principal: color sólido, para la acción más importante (ej. comprar, escribir por WhatsApp) */
+    .boton-principal {
+      background-color: var(--color-verde);
+      color: var(--color-blanco);
+    }
+    .boton-principal:hover {
+      background-color: var(--color-verde-claro);
+    }
+
+    /* Botón secundario: solo borde, para una acción de menor prioridad */
+    .boton-secundario {
+      background-color: transparent;
+      border-color: var(--color-verde);
+      color: var(--color-verde);
+    }
+    .boton-secundario:hover {
+      background-color: rgba(47, 79, 58, 0.08);
+    }
+
+    /* Botón específico de WhatsApp, con su color de marca característico */
+    .boton-whatsapp {
+      background-color: #25D366;
+      color: var(--color-blanco);
+    }
+    .boton-whatsapp:hover {
+      background-color: #1DAE52;
+    }
+
+    .hero-imagen {
+      border-radius: 12px;
+      overflow: hidden; /* recorta la imagen para que respete las esquinas redondeadas */
+      aspect-ratio: 4 / 3; /* mantiene una proporción fija de ancho/alto */
+      background-color: var(--color-dorado);
+    }
+    .hero-imagen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* la imagen llena el espacio sin deformarse */
+    }
+
+    /* ---------------------------------------------------------------------
+       SECCIÓN "SOBRE NOSOTROS"
+       --------------------------------------------------------------------- */
+    section {
+      padding: 70px 24px;
+      /* Cada <section> representa un bloque temático de la página.
+         Usar la misma etiqueta <section> con distintos "id" nos permite
+         que el menú de arriba pueda enlazar a cada una de ellas. */
+    }
+
+    .titulo-seccion {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 48px;
+    }
+
+    .titulo-seccion .eyebrow {
+      /* "eyebrow" es como se le llama en diseño a la palabra pequeña que
+         va arriba del título grande, dando una pista del tema de la sección */
+      display: block;
+      color: var(--color-dorado);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+
+    .titulo-seccion h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      color: var(--color-verde);
+      margin-bottom: 14px;
+    }
+
+    .sobre-nosotros {
+      background-color: var(--color-blanco);
+    }
+
+    .sobre-interna {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .lista-valores {
+      list-style: none;
+      margin-top: 20px;
+    }
+    .lista-valores li {
+      padding-left: 28px;
+      position: relative; /* necesario para poder ubicar el ::before con position: absolute */
+      margin-bottom: 12px;
+    }
+    .lista-valores li::before {
+      /* ::before agrega un elemento decorativo (aquí, un pequeño círculo) antes del texto */
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 10px;
+      height: 10px;
+      background-color: var(--color-dorado);
+      border-radius: 50%;
+    }
+
+    /* ---------------------------------------------------------------------
+       SECCIÓN "PRODUCTOS" (con botón de comprar en cada tarjeta)
+       --------------------------------------------------------------------- */
+    .productos {
+      background-color: var(--color-fondo);
+    }
+
+    .cuadricula-productos {
+      display: grid;
+      /* auto-fit + minmax crea columnas automáticas: en pantalla grande caben
+         3, en celular se acomodan solas en 1 sola columna */
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .tarjeta-producto {
+      background-color: var(--color-blanco);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(58, 38, 24, 0.08);
+      /* box-shadow le da una sombra suave, para que la tarjeta "flote" un poco */
+      display: flex;
+      flex-direction: column; /* apila la imagen y el texto verticalmente */
+    }
+
+    .tarjeta-producto .imagen-producto {
+      aspect-ratio: 4 / 3;
+      background-color: var(--color-dorado);
+    }
+    .tarjeta-producto .imagen-producto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .info-producto {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1; /* hace que esta parte "crezca" para que todas las tarjetas midan igual */
+    }
+
+    .info-producto h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: var(--color-verde);
+    }
+
+    .info-producto p {
+      color: #5C4630;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .fila-precio {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .precio {
+      font-family: var(--fuente-titulos);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--color-texto);
+    }
+
+    /* Botón "Comprar" más pequeño, pensado para caber dentro de cada tarjeta */
+    .boton-comprar {
+      background-color: var(--color-verde);
+      color: var(--color-blanco);
+      padding: 10px 18px;
+      border-radius: var(--radio-borde);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    .boton-comprar:hover {
+      background-color: var(--color-verde-claro);
+    }
+
+    /* ---------------------------------------------------------------------
+       SECCIÓN "TESTIMONIOS" (opiniones de clientes
+       --------------------------------------------------------------------- */
+    .testimonios {
+      background-color: var(--color-verde);
+      color: var(--color-blanco);
+    }
+    .testimonios .titulo-seccion h2,
+    .testimonios .eyebrow {
+      color: var(--color-blanco);
+    }
+
+    .cuadricula-testimonios {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .tarjeta-testimonio {
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 26px;
+    }
+
+    .tarjeta-testimonio p.cita {
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .autor-testimonio {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--color-dorado);
+    }
+
+    /* ---------------------------------------------------------------------
+       SECCIÓN "CONTACTO" (WhatsApp, correo, ubicación)
+       --------------------------------------------------------------------- */
+    .contacto {
+      background-color: var(--color-blanco);
+    }
+
+    .contacto-interna {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .tarjetas-contacto {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 36px;
+    }
+
+    .tarjeta-contacto {
+      background-color: var(--color-fondo);
+      border-radius: 12px;
+      padding: 26px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tarjeta-contacto .icono {
+      font-size: 1.8rem;
+      /* Aquí usamos un emoji como ícono sencillo, sin necesidad de instalar
+         librerías de íconos. Usted puede reemplazarlo por una imagen SVG. */
+    }
+
+    .tarjeta-contacto h3 {
+      font-size: 1.05rem;
+      color: var(--color-verde);
+    }
+
+    .tarjeta-contacto p {
+      font-size: 0.9rem;
+      color: #5C4630;
+    }
+
+    /* ---------------------------------------------------------------------
+       PIE DE PÁGINA 
+       --------------------------------------------------------------------- */
+    footer {
+      background-color: var(--color-texto);
+      color: rgba(255, 255, 255, 0.75);
+      padding: 36px 24px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--color-dorado);
+      font-weight: 600;
+    }
+
+    /* ---------------------------------------------------------------------
+       BOTÓN FLOTANTE DE WHATSAPP
+       Un botón que siempre está visible en la esquina, sin importar en qué
+       parte de la página se encuentre el visitante.
+       --------------------------------------------------------------------- */
+    .whatsapp-flotante {
+      position: fixed; /* "fixed" hace que se quede pegado a la pantalla, no a la página */
+      bottom: 24px;
+      right: 24px;
+      background-color: #25D366;
+      color: var(--color-blanco);
+      width: 58px;
+      height: 58px;
+      border-radius: 50%; /* 50% convierte el cuadrado en un círculo perfecto */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      z-index: 100; /* asegura que quede por encima de todo lo demás */
+      transition: transform 0.2s ease;
+    }
+    .whatsapp-flotante:hover {
+      transform: scale(1.08);
+    }
+
+    /* ---------------------------------------------------------------------
+       RESPONSIVE: ajustes para pantallas pequeñas (celulares)
+       Una "media query" aplica estilos SOLO cuando la pantalla es angosta.
+       --------------------------------------------------------------------- */
+    @media (max-width: 720px) {
+      .hero-interna,
+      .sobre-interna {
+        grid-template-columns: 1fr; /* pasa de 2 columnas a 1 sola columna */
+      }
+      .hero-imagen {
+        order: -1; /* en celular, mostramos la imagen ANTES que el texto */
+      }
+      .menu-links {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!--
+    ==========================================================================
+    1. BARRA DE NAVEGACIÓN
+    Contiene el nombre del negocio y los "botones de sección": enlaces que
+    llevan a cada parte de la página usando el atributo href="#id-de-seccion"
+    ==========================================================================
+  -->
+  <header class="barra-navegacion">
+    <nav class="nav-interna">
+      <div class="logo-negocio"> 🌮 Taqueria_El Taco Dorado </div>
+      <!-- Cambie el emoji y el nombre por el logo/nombre de su propio negocio -->
+
+      <ul class="menu-links">
+        <!-- Cada <li><a href="#id"> es un "botón" que lleva a una sección distinta -->
+        <li><a href="#sobre-nosotros">Sobre nosotros</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#testimonios">Opiniones</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li>
+          <!--
+            Botón de correo electrónico: usa el enlace especial "mailto:"
+            Al hacer clic, se abre el programa de correo del visitante con
+            el destinatario y el asunto ya escritos.
+          -->
+          <a class="boton boton-secundario" href="mailto:contacto@Taqueria_ElTacoDorado.com?subject=Consulta%20desde%20la%20p%C3%A1gina%20web">
+            ✉️ Escríbanos
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!--
+    ==========================================================================
+    2. SECCIÓN "HERO"
+    Es lo primero que ve el visitante. Debe responder rápido: ¿qué vende
+    este negocio y por qué debería interesarme?
+    ==========================================================================
+  -->
+  <section class="hero" id="inicio">
+    <div class="hero-interna">
+      <div>
+        <span class="hero-etiqueta">Taqueria_El Taco Dorado· Guatemala</span>
+        <!-- La etiqueta da contexto rápido: tipo de negocio y ubicación -->
+
+        <h1>Tacos sabrosos,todos los días, para su mesa</h1>
+        <!-- El título principal (h1) debe ser claro y decir el beneficio, no solo el nombre -->
+
+        <p>
+          En nuestra taquería preparamos tacos desde muy temprano, con ingredientes
+		  frescos y recetas tradicionales. Haga su pedido por WhatsApp y se lo 
+		  entregamos recién hechos al momento.
+        </p>
+
+        <div class="grupo-botones">
+          <!--
+            Botón principal de WhatsApp: usa el enlace "https://wa.me/NUMERO"
+            Reemplace 50212345678 por el número real de WhatsApp del negocio,
+            con código de país y SIN signos de + ni espacios.
+            El texto después de "?text=" es el mensaje que aparecerá ya escrito.
+          -->
+          <a class="boton boton-whatsapp" href="https://wa.me/50212345678?text=Hola%2C%20quisiera%20hacer%20un%20pedido" target="_blank" rel="noopener">
+            💬 Pedir por WhatsApp
+          </a>
+
+          <!--
+            Botón secundario: lleva a la sección de productos usando el
+            mismo sistema de href="#id" que vimos en el menú de arriba.
+          -->
+          <a class="boton boton-secundario" href="#productos">
+            Ver productos
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-imagen">
+        <!--
+          Reemplace la ruta "src" por la foto real de su producto.
+          El atributo "alt" describe la imagen: es importante para
+          personas con discapacidad visual y para que Google entienda
+          la imagen.
+        -->
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/0f/b1/85/caption.jpg?w=900&h=500&s=1" alt="Tacos recien echos">
+      </div>
+    </div>
+  </section>
+
+  <!--
+    ==========================================================================
+    3. SECCIÓN "SOBRE NOSOTROS"
+    Genera confianza: quién está detrás del negocio y por qué es distinto.
+    ==========================================================================
+  -->
+  <section class="sobre-nosotros" id="sobre-nosotros">
+    <div class="sobre-interna">
+      <div class="hero-imagen">
+        <img src="https://services.meteored.com/img/article/poniendo-el-nombre-de-mexico-en-alto-la-taqueria-que-conquisto-londres-con-autentico-sabor-1778623110885_512.jpg" alt="Tacos sabrosos, todos los días, para su mesa.">
+      </div>
+
+      <div>
+        <span class="eyebrow" style="color: var(--color-dorado); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.8rem;">Nuestra historia</span>
+        <h2 style="color: var(--color-verde); font-size: clamp(1.8rem, 3vw, 2.2rem); margin: 10px 0 16px;">Tres generaciones preparando tus tacos favoritos.</h2>
+        <p style="color:#5C4630; margin-bottom: 10px;">
+          La Taquería nació en el mercado de nuestro barrio hace más de 18 años.
+		  Hoy seguimos preparando con el mismo sazón de siempre y las mismas 
+		  recetas, pero llegamos a más familias gracias a los pedidos en línea.
+        </p>
+
+        <!-- Lista de valores del negocio: use viñetas cortas y fáciles de leer -->
+        <ul class="lista-valores">
+          <li>Ingredientes frescos, comprados cada mañana</li>
+          <li>Recetas familiares, sin conservantes artificiales</li>
+          <li>Entrega el mismo día en zonas cercanas</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!--
+    ==========================================================================
+    4. SECCIÓN "PRODUCTOS"
+    Cada tarjeta representa UN producto, con imagen, nombre, precio y un
+    botón para comprar o pedir. Puede copiar y pegar una tarjeta completa
+    para agregar más productos.
+    ==========================================================================
+  -->
+  <section class="productos" id="productos">
+    <div class="titulo-seccion">
+      <span class="eyebrow">Nuestro menú</span>
+      <h2>Productos destacados</h2>
+      <p style="color:#5C4630;">Estos son algunos de nuestros Tacos más pedidos.</p>
+    </div>
+
+    <div class="cuadricula-productos">
+
+      <!-- ===== Tarjeta de producto 1 (copie este bloque completo para agregar más productos) ===== -->
+      <div class="tarjeta-producto">
+        <div class="imagen-producto">
+          <img src="data:image/jpeg;base64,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" alt="Tacos recien echos">
+        </div>
+        <div class="info-producto">
+          <h3>Tacos de sudaderos (1 Con bebida incluido)</h3>
+          <p>El sabor del que todos van a hablar. Ideal para toda la familia.</p>
+          <div class="fila-precio">
+            <span class="precio">Q55.00</span>
+            <!--
+              Botón "Comprar": aquí lo conectamos también a WhatsApp con un
+              mensaje ya escrito mencionando el producto. Así, cuando el
+              cliente hace clic, el pedido llega claro y listo para confirmar.
+              Si su negocio tiene una tienda en línea (por ejemplo con
+              pasarela de pago), reemplace este href por el enlace de compra.
+            -->
+            <a class="boton-comprar" href="https://wa.me/50212345678?text=Hola%2C%20quiero%20comprar%3A%20Pan%20franc%C3%A9s%20(bolsa%20de%2010)" target="_blank" rel="noopener">Comprar</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Tarjeta de producto 2 ===== -->
+      <div class="tarjeta-producto">
+        <div class="imagen-producto">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQb9ao1CznCOAo5wsUzPIpBaNS-98a9_xeF5Q&s" alt="Concha de vainilla y chhocolate">
+        </div>
+        <div class="info-producto">
+          <h3>Quesibirrias</h3>
+          <p>Chile guajillo, carne de res y especias.</p>
+          <div class="fila-precio">
+            <span class="precio">Q35.00 a Q50.00</span>
+            <a class="boton-comprar" href="https://wa.me/50212345678?text=Hola%2C%20quiero%20comprar%3A%20Conchas" target="_blank" rel="noopener">Comprar</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Tarjeta de producto 3 ===== -->
+      <div class="tarjeta-producto">
+        <div class="imagen-producto">
+          <img src="data:image/jpeg;base64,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" alt="Pastel de tres leches">
+        </div>
+        <div class="info-producto">
+          <h3>Birria (Pedido especial)</h3>
+          <p>Se elabora bajo pedido con 24 horas de anticipación.</p>
+          <div class="fila-precio">
+            <span class="precio">Q45.00 a Q60.00 hasta Q220.00</span>
+            <a class="boton-comprar" href="https://wa.me/50212345678?text=Hola%2C%20quiero%20encargar%3A%20Pastel%20de%20tres%20leches" target="_blank" rel="noopener">Comprar</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!--
+    ==========================================================================
+    5. SECCIÓN "TESTIMONIOS"
+    Mostrar opiniones reales (o representativas) de clientes genera
+    confianza en quien todavía no ha comprado.
+    ==========================================================================
+  -->
+  <section class="testimonios" id="testimonios">
+    <div class="titulo-seccion">
+      <span class="eyebrow">Lo que dicen de nosotros</span>
+      <h2>Clientes que ya nos probaron</h2>
+    </div>
+
+    <div class="cuadricula-testimonios">
+      <div class="tarjeta-testimonio">
+        <p class="cita">"Los tacos llegan calientitos y pedir por WhatsApp es súper fácil."</p>
+        <p class="autor-testimonio">— Fabiola, clienta desde 2019</p>
+      </div>
+      <div class="tarjeta-testimonio">
+        <p class="cita">"Pedimos tacos para una reunión y quedaron perfectos, a todos les encanto."</p>
+        <p class="autor-testimonio">— Kevin, Zona 7</p>
+      </div>
+      <div class="tarjeta-testimonio">
+        <p class="cita">"Se nota que son recetas de familia. El sabor es diferente al de cualquier otro lugar."</p>
+        <p class="autor-testimonio">— Rosa, clienta frecuente</p>
+      </div>
+    </div>
+  </section>
+
+  <!--
+    ==========================================================================
+    6. SECCIÓN "CONNTACTO"
+    Reúne todas las formas de contactar al negocio: WhatsApp, correo y
+    ubicación. Es normal repetir el botón de WhatsApp aquí también, porque
+    es el canal más usado en Guatemala para hacer pedidos.
+    ==========================================================================
+  -->
+  <section class="contacto" id="contacto">
+    <div class="contacto-interna">
+      <div class="titulo-seccion">
+        <span class="eyebrow">Hablemos</span>
+        <h2>¿Tiene alguna pregunta o quiere hacer un pedido?</h2>
+        <p style="color:#5C4630;">Escríbanos por el canal que le sea más cómodo. Respondemos todos los días de 8:00 a.m. a 9:00 p.m.</p>
+      </div>
+
+      <div class="tarjetas-contacto">
+        <!-- Tarjeta de WhatsApp -->
+        <div class="tarjeta-contacto">
+          <span class="icono">💬</span>
+          <h3>WhatsApp</h3>
+          <p>+502 1234-5678</p>
+          <a class="boton boton-whatsapp" href="https://wa.me/50212345678" target="_blank" rel="noopener">Escribir ahora</a>
+        </div>
+
+        <!-- Tarjeta de correo electrónico -->
+        <div class="tarjeta-contacto">
+          <span class="icono">✉️</span>
+          <h3>Correo</h3>
+          <p>contacto@Taqueria_ElTacoDorado.com</p>
+          <a class="boton boton-secundario" href="mailto:contacto@trigodorado.com">Enviar correo</a>
+        </div>
+
+        <!-- Tarjeta de ubicación (puede reemplazar por un mapa de Google Maps incrustado) -->
+        <div class="tarjeta-contacto">
+          <span class="icono">📍</span>
+          <h3>Ubicación</h3>
+          <p>4a Calle 3-5, Zona 1, Ciudad de Guatemala</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--
+    ==========================================================================
+    7. PIE DE PÁGINAA
+    Infossrmación legal/general y créditos. Suele ir el año atual, redes
+    sociales y datos de contacto adicionales.
+    ==========================================================================
+  -->
+  <footer>
+    <p>&copy; 2026 Taqueria_. Todos los derechos reservados.</p>
+    <p style="margin-top:6px;">
+      Fabiola Cedillo, Ana Pérez·
+      <a href="mailto:contacto@Taqueria_ElTacoDorado.com">contacto@Taqueria_ElTacoDorado.com</a>
+    </p>
+  </footer>
+
+  <!--
+    ==========================================================================
+    8. BOTÓN FLOTANTE DE WHATSAPP
+    Se coloca FUERA de las demás secciones (después del footer) porque su
+    posición es "fixed": no depende del lugar del documento donde esté
+    escrito, siempre se queda pegado a la esquina de la pantalla.
+    ==========================================================================
+  -->
+  <a class="whatsapp-flotante" href="https://wa.me/50212345678?text=Hola%2C%20tengo%20una%20consulta" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    💬
+  </a>
+
+  <!--
+    ==========================================================================
+    NOTAS FNALES PARA EL ESTUDIANTE
+    ==========================================================================
+    1. Para cambiar el número de WhatsApp: reemplace "50212345678" en TODOS
+       los enlaces "https://wa.me/..." de este archivo (use Ctrl+F / Buscar
+       y reemplazar en su editor de código).
+    2. Para cambiar el correo: reemplace "contacto@trigodorado.com" en los
+       enlaces "mailto:".
+    3. Para cambiar los colores: modifique los valores dentro de ":root" en
+       la sección <style>, cerca del inicio del archivo.
+    4. Para agregar más productos: copie un bloque <div class="tarjeta-producto">
+       completo (dentro de la sección "productos") y edite el texto, la
+       imagen y el precio.
+    5. Para agregar más secciones al menú: agregue un nuevo
+       <li><a href="#nombre-seccion">Texto</a></li> en el menú, y cree una
+       nueva <section id="nombre-seccion"> más abajo con ese mismo id.
+    6. Las imágenes de este ejemplo vienen de Unsplash (banco de imágenes
+       gratuito). Para su negocio real, reemplácelas por fotos propias.
+    ==========================================================================
+  -->
+
+</body>
+</html>
